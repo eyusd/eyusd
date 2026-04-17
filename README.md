@@ -2,7 +2,9 @@
 
 I build things. Mostly software.
 
-Currently leading tech at **Eledone** — an AI-powered startup that automates B2B sales administration (quotes, orders, ERP integrations). Working with LLMs on a daily basis, which means I spend more time prompting and steering than actually writing code. The code I do write tends to be either infrastructure, tooling, or weekend experiments that got slightly out of hand.
+Currently leading tech at **Eledone**, an AI-powered startup that automates B2B sales administration (quotes, orders, ERP integrations).
+I'm a maker at heart, so I produce lines of text that move electrons around and help people in front of a screen, design pressure waves that make you shake your head, or just work on stuff that I find interesting.
+The code I do write tends to be either infrastructure, tooling, or weekend experiments that got slightly out of hand.
 
 Based in Paris. CentraleSupélec alumnus.
 
@@ -17,7 +19,7 @@ Based in Paris. CentraleSupélec alumnus.
 
 | | |
 |---|---|
-| **[安]chor** · [repo](https://github.com/eyusd/an.chor) | A tiny macOS companion that watches what you type — entirely on-device — and gently nudges you when your words start getting a little heated. Built in Rust over a weekend. Uses CoreML for real-time toxicity classification on the Apple Neural Engine. |
+| **[安]chor** · [repo](https://github.com/eyusd/an.chor) | A tiny macOS companion that watches what you type (entirely on-device) and gently nudges you when your words start getting a little heated. Built in Rust over a weekend. Uses CoreML for real-time toxicity classification on the Apple Neural Engine. |
 | **ikkan** · [repo](https://github.com/eyusd/ikkan) | Type-safe Next.js API framework. Define a config once, get a validated server handler and a SWR hook for free. No glue code, no repeated types. |
 | **keyof** · [repo](https://github.com/eyusd/keyof) · [PyPI](https://pypi.org/project/py-keyof/) | TypeScript's `keyof` for Python. Lambda-based property paths that your type checker and IDE can actually see. Published on PyPI. |
 
