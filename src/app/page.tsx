@@ -1,103 +1,132 @@
 import Image from "next/image";
+import { TRACKS } from "@/lib/tracks";
+
+const PLATFORM_LABELS: Record<string, string> = {
+  spotify: "Spotify",
+  "apple-music": "Apple Music",
+  deezer: "Deezer",
+  youtube: "YouTube",
+  "youtube-music": "YouTube Music",
+  tidal: "Tidal",
+  "amazon-music": "Amazon Music",
+  itunes: "iTunes",
+  amazon: "Amazon",
+};
+
+function JsonLd() {
+  const musicGroup = {
+    "@context": "https://schema.org",
+    "@type": "MusicGroup",
+    name: "eyusd.",
+    url: "https://eyusd.com",
+    sameAs: [
+      "https://open.spotify.com/artist/4oLeXFyACqeem2VImYeBFe",
+      "https://music.apple.com/us/artist/eyusd/1638694018",
+      "https://www.youtube.com/@eyusd",
+      "https://www.deezer.com/artist/164038637",
+      "https://listen.tidal.com/artist/29592329",
+    ],
+    genre: "Electronic",
+    track: TRACKS.map((t) => ({
+      "@type": "MusicRecording",
+      name: t.title,
+      byArtist: { "@type": "MusicGroup", name: t.artist },
+      url: Object.values(t.links)[0],
+      image: `https://eyusd.com${t.image}`,
+    })),
+  };
+
+  const website = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "eyusd.",
+    url: "https://eyusd.com",
+    description:
+      "Official website of eyusd. — stream all tracks on Spotify, Apple Music, YouTube, and more.",
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(musicGroup) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }}
+      />
+    </>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <>
+      <JsonLd />
+      <div className="flex flex-col flex-1 items-center">
+        <header className="w-full max-w-3xl px-6 pt-16 pb-12 sm:pt-24 sm:pb-16">
+          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+            eyusd.
+          </h1>
+          <p className="mt-3 text-muted text-lg">Music</p>
+        </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+        <main className="w-full max-w-3xl px-6 pb-24">
+          <ul className="flex flex-col divide-y divide-border">
+            {TRACKS.map((track, i) => (
+              <li key={track.title} className="group py-6 first:pt-0">
+                <article className="flex gap-5 sm:gap-6">
+                  <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg sm:h-24 sm:w-24">
+                    <Image
+                      src={track.image}
+                      alt={`${track.title} — ${track.artist}`}
+                      fill
+                      sizes="(min-width: 640px) 96px, 80px"
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      {...(i === 0 && { priority: true })}
+                    />
+                  </div>
+
+                  <div className="flex min-w-0 flex-1 flex-col justify-center">
+                    <h2 className="text-lg font-extrabold leading-tight sm:text-xl">
+                      {track.title}
+                    </h2>
+                    <p className="mt-0.5 text-sm font-extrabold text-muted">{track.artist}</p>
+
+                    <nav
+                      aria-label={`Listen to ${track.title}`}
+                      className="mt-2 flex flex-wrap gap-x-3 gap-y-1"
+                    >
+                      {Object.entries(track.links).map(
+                        ([platform, url]) =>
+                          PLATFORM_LABELS[platform] && (
+                            <a
+                              key={platform}
+                              href={url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-xs text-muted transition-colors hover:text-foreground"
+                            >
+                              {PLATFORM_LABELS[platform]}
+                            </a>
+                          )
+                      )}
+                    </nav>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </main>
+
+        <footer className="w-full max-w-3xl px-6 pb-12">
+          <div className="border-t border-border pt-6">
+            <p className="text-xs text-muted">
+              © {new Date().getFullYear()} eyusd.
+            </p>
+          </div>
+        </footer>
+      </div>
+    </>
   );
 }
