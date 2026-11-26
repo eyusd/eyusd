@@ -15,44 +15,12 @@ Based in Paris. CentraleSupélec alumnus.
 
 ---
 
-## ◆ Stilt
-
-[![Release](https://img.shields.io/github/v/release/stilt-lang/stilt?label=release&color=FF4A2E&style=flat)](https://github.com/stilt-lang/stilt/releases)
-[![CI](https://img.shields.io/github/actions/workflow/status/stilt-lang/stilt/ci.yml?branch=main&label=CI&style=flat)](https://github.com/stilt-lang/stilt/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-MIT%20%2F%20Apache%202.0-0F1114?style=flat)](https://github.com/stilt-lang/stilt#license)
-[![Website](https://img.shields.io/badge/stilt.dev-0F1114?style=flat&logo=safari&logoColor=white)](https://stilt.dev)
-[![Playground](https://img.shields.io/badge/try_it-playground-FF4A2E?style=flat)](https://stilt.dev/playground/)
-
-**[Stilt](https://github.com/stilt-lang/stilt)** is a compiled programming language whose compiler shows you what your code costs.
-It aims for Go's compile speed, Rust's safety, C++'s performance, Haskell's types and Elm's error messages.
-Value semantics with no lifetimes and no GC, effects in the signature, and debug builds through Cranelift, release builds through C.
-
-What you don't write down, the compiler works out and tells you. `without alloc` is a promise it checks, and `stilt show` reveals the rest:
-
-```console
-$ stilt show main.count_above
-module main [core]
-fn count_above(xs: List<i64>, limit: i64) -> i64 without alloc [overflow] {
-  var n: i64 = 0
-  for x in xs { if x > limit { n += 1 } } // a `+=` can overflow
-  n
-}
-```
-
-Try it in ten seconds:
-
-```sh
-brew install stilt-lang/stilt/stilt     # or: curl -sSf https://raw.githubusercontent.com/stilt-lang/stilt/main/install.sh | sh
-stilt new hello && cd hello
-```
-
----
-
 ## ✦ Selected projects
 
 | | |
 |---|---|
 | **[安]chor** · [repo](https://github.com/eyusd/an.chor) | A tiny macOS companion that watches what you type (entirely on-device) and gently nudges you when your words start getting a little heated. Built in Rust over a weekend. Uses CoreML for real-time toxicity classification on the Apple Neural Engine. |
+| **Stilt** · [stilt.dev](https://stilt.dev) · [repo](https://github.com/stilt-lang/stilt) <br> [![Release](https://img.shields.io/github/v/release/stilt-lang/stilt?label=release&color=FF4A2E&style=flat)](https://github.com/stilt-lang/stilt/releases) | A compiled programming language whose compiler shows you what your code costs: where it allocates, what can panic or overflow. No lifetimes to write, no garbage collector. Try it in the [playground](https://stilt.dev/playground/), or `brew install stilt-lang/stilt/stilt`. |
 | **ikkan** · [repo](https://github.com/eyusd/ikkan) <br> [![npm](https://img.shields.io/npm/v/ikkan?style=flat&logo=npm&logoColor=white&color=CB3837)](https://www.npmjs.com/package/ikkan) | Type-safe Next.js API framework. Define a config once, get a validated server handler and a SWR hook for free. No glue code, no repeated types. |
 | **keyof** · [repo](https://github.com/eyusd/keyof) <br> [![PyPI](https://img.shields.io/pypi/v/py-keyof?style=flat&logo=pypi&logoColor=white&color=3775A9)](https://pypi.org/project/py-keyof/) | TypeScript's `keyof` for Python. Lambda-based property paths that your type checker and IDE can actually see. |
 
