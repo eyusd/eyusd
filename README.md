@@ -19,9 +19,18 @@ Based in Paris. CentraleSupélec alumnus.
 
 | | |
 |---|---|
+| **Stilt** · [stilt.dev](https://stilt.dev) · [repo](https://github.com/stilt-lang/stilt) · [playground](https://stilt.dev/playground/) | A compiled programming language whose compiler shows you what your code costs: where each function allocates or copies, whether it can panic or overflow, and which arguments it uses up. Value semantics with no lifetimes and no GC, effects in the signature, `without alloc`-style promises the checker enforces, and error messages that tell you what to write instead. Debug builds go through Cranelift, release builds through C. |
 | **[安]chor** · [repo](https://github.com/eyusd/an.chor) | A tiny macOS companion that watches what you type (entirely on-device) and gently nudges you when your words start getting a little heated. Built in Rust over a weekend. Uses CoreML for real-time toxicity classification on the Apple Neural Engine. |
 | **ikkan** · [repo](https://github.com/eyusd/ikkan) | Type-safe Next.js API framework. Define a config once, get a validated server handler and a SWR hook for free. No glue code, no repeated types. |
 | **keyof** · [repo](https://github.com/eyusd/keyof) · [PyPI](https://pypi.org/project/py-keyof/) | TypeScript's `keyof` for Python. Lambda-based property paths that your type checker and IDE can actually see. Published on PyPI. |
+
+---
+
+## ∑ Research
+
+**[Recamán's sequence at high altitude](https://github.com/eyusd/recaman-growth)** · [paper](https://github.com/eyusd/recaman-growth/blob/main/paper/recaman.pdf) · [doi:10.5281/zenodo.24554139](https://doi.org/10.5281/zenodo.24554139)
+
+A paper on the growth of [Recamán's sequence](https://oeis.org/A005132). Windows of the sequence turn out to be plays of a game whose reach is subadditive, which gives `limsup a(N)/N² ≤ 1/14`, and shows that `a(N) = o(N²)` exactly when subtractions have frequency ½. It comes with an open [witness–descent conjecture](https://github.com/eyusd/recaman-growth/blob/main/OPEN.md) (`W ≤ D` on every ±1 word, checked up to length 30) that would give `a(N) = o(N²)`, and a Lean 4 formalization where the kernel runs the search itself: no `sorry`, no `native_decide`, no added axioms.
 
 ---
 
@@ -32,4 +41,5 @@ Based in Paris. CentraleSupélec alumnus.
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=nextdotjs&logoColor=white)
 ![C++](https://img.shields.io/badge/C++-00599C?style=flat&logo=c%2B%2B&logoColor=white)
+![Lean](https://img.shields.io/badge/Lean_4-0F1114?style=flat&logoColor=white)
 ![GCP](https://img.shields.io/badge/GCP-4285F4?style=flat&logo=googlecloud&logoColor=white)
